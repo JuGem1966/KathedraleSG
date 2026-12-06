@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202b34">
+  <meta name="description" content="Drehbare 3D-Ansicht der Kathedrale St. Gallen im Massstab 1:600.">
+  <link rel="icon" href="data:,">
+  <title>Kathedrale St. Gallen – 3D-Ansicht</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="viewer" aria-label="Interaktive 3D-Ansicht der Kathedrale St. Gallen">
+    <img id="poster" src="./models/vorschau.png" alt="Gesamtansicht des Kathedralenmodells mit den beiden Osttürmen" aria-hidden="true">
+
+    <header class="masthead">
+      <p class="kicker">St. Gallen · Modellstudie 01</p>
+      <h1>Kathedrale<br>St. Gallen</h1>
+      <p class="subtitle">Osttürme, Langhaus, Rotunde und Westapsis<br>Massstab 1:600</p>
+    </header>
+
+    <div class="scope">Nur die Kathedrale</div>
+
+    <div class="model-meta" aria-label="Modellinformationen">
+      <strong>67,9 × 176,1 × 116,0 mm</strong>
+      Geschlossener Volumenkörper · 70’158 STL-Dreiecke
+    </div>
+
+    <p class="help">Ziehen zum Drehen · Scrollen oder Zoomen mit zwei Fingern</p>
+
+    <nav class="viewbar" aria-label="Kameraansichten">
+      <button type="button" data-view="gesamt" aria-pressed="true">Gesamt</button>
+      <button type="button" data-view="ost" aria-pressed="false">Ostfront</button>
+      <button type="button" data-view="west" aria-pressed="false">Westseite</button>
+      <button type="button" data-view="seite" aria-pressed="false">Seite</button>
+      <button type="button" data-view="oben" aria-pressed="false">Draufsicht</button>
+    </nav>
+
+    <button class="rotation-button" id="rotation" type="button" aria-pressed="false">Drehung starten</button>
+    <div id="status" role="status" aria-live="polite">Modell wird geladen …</div>
+    <noscript><div id="noscript-status" role="status">Für die drehbare Ansicht wird JavaScript benötigt. Das Vorschaubild bleibt sichtbar.</div></noscript>
+  </main>
+  <script type="module" src="./src/scene.js"></script>
+</body>
+</html>
