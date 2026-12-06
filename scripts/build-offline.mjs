@@ -26,5 +26,8 @@ html = html.replace(scriptMatch[0], `${embeddedModel}\n${inlineScript}`);
 html = html.replace(styleMatch[0], `<style>\n${css}\n</style>`);
 html = html.replace('src="./models/vorschau.png"', `src="data:image/png;base64,${poster.toString('base64')}"`);
 
-await writeFile(indexPath, html);
-console.log(`Offline-fähige index.html erstellt: ${(Buffer.byteLength(html) / 1_000_000).toFixed(2)} MB`);
+await Promise.all([
+  writeFile(indexPath, html),
+  writeFile(path.join(projectDir, 'index.html'), html),
+]);
+console.log(`Offline-fähige index.html in Hauptordner und dist erstellt: ${(Buffer.byteLength(html) / 1_000_000).toFixed(2)} MB`);

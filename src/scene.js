@@ -96,7 +96,7 @@ function fitCamera(view = currentView) {
   needsRender = true;
   const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const limitingHalfFov = Math.atan(Math.tan(verticalHalfFov) * Math.min(1, camera.aspect));
-  const shortDesktop = viewer.clientHeight < 800 && viewer.clientWidth > 700;
+  const shortDesktop = viewer.clientHeight <= 800 && viewer.clientWidth > 700;
   const margin = view === 'gesamt' ? (shortDesktop ? 1.24 : 1.10) : 1.06;
   const distance = (modelRadius / Math.sin(limitingHalfFov)) * margin;
   camera.position.copy(modelCenter).add(directions[view].clone().multiplyScalar(distance));

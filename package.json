@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/build-offline.mjs",
+    "dev": "node scripts/prepare-source.mjs && vite",
+    "build": "node scripts/prepare-source.mjs && vite build && node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
