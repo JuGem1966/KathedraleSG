@@ -96,7 +96,9 @@ function fitCamera(view = currentView) {
   needsRender = true;
   const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const limitingHalfFov = Math.atan(Math.tan(verticalHalfFov) * Math.min(1, camera.aspect));
-  const distance = (modelRadius / Math.sin(limitingHalfFov)) * (view === 'gesamt' ? 1.10 : 1.06);
+  const shortDesktop = viewer.clientHeight < 800 && viewer.clientWidth > 700;
+  const margin = view === 'gesamt' ? (shortDesktop ? 1.24 : 1.10) : 1.06;
+  const distance = (modelRadius / Math.sin(limitingHalfFov)) * margin;
   camera.position.copy(modelCenter).add(directions[view].clone().multiplyScalar(distance));
   camera.near = Math.max(modelRadius / 1000, 0.00001);
   camera.far = distance + modelRadius * 30;
@@ -151,7 +153,7 @@ function fail(error) {
   console.error(error);
 }
 
-new GLTFLoader().load(MODEL_URL, (gltf) => {
+function onModelLoad(gltf) {
   try {
     model = new THREE.Group();
     model.name = 'Kathedrale_St_Gallen';
@@ -206,7 +208,21 @@ new GLTFLoader().load(MODEL_URL, (gltf) => {
   } catch (error) {
     fail(error);
   }
-}, undefined, fail);
+}
+
+const loader = new GLTFLoader();
+if (window.__KATHEDRALE_GLB_BASE64__) {
+  try {
+    const binary = window.atob(window.__KATHEDRALE_GLB_BASE64__);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+    loader.parse(bytes.buffer, '', onModelLoad, fail);
+  } catch (error) {
+    fail(error);
+  }
+} else {
+  loader.load(MODEL_URL, onModelLoad, undefined, fail);
+}
 
 renderer.setAnimationLoop(() => {
   const delta = clock.getDelta();
